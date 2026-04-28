@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CU Result Portal — Chandigarh University</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue: #1a3a6b;
+      --blue-mid: #2152a3;
+      --blue-light: #3b72d9;
+      --blue-pale: #e8eef8;
+      --blue-xpale: #f3f6fc;
+      --gold: #c8920a;
+      --gold-light: #f0b429;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --gray-light: #e5e7eb;
+      --gray-xlight: #f9fafb;
+      --red: #dc2626;
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --red-light: #fee2e2;
+      --yellow-light: #fef9c3;
+      --shadow: 0 4px 24px rgba(26,58,107,0.10);
+      --shadow-lg: 0 8px 40px rgba(26,58,107,0.16);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--blue-xpale);
+      color: var(--blue);
+      min-height: 100vh;
+    }
+
+    /* ===== UTILS ===== */
+    .hidden { display:none !important; }
+    .fade-in { animation: fadeIn .4s ease forwards; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes slideIn { from{opacity:0;transform:translateX(-16px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes popIn { from{opacity:0;transform:scale(.96)} to{opacity:1;transform:scale(1)} }
+    @keyframes spin { to{transform:rotate(360deg)} }
+
+    /* ===== LOGIN PAGE ===== */
+    #loginPage {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .login-left {
+      background: linear-gradient(155deg, var(--blue) 0%, var(--blue-mid) 60%, var(--blue-light) 100%);
+      display: flex; flex-direction:column;
+      justify-content:center; align-items:center;
+      padding: 60px 50px;
+      position: relative; overflow:hidden;
+    }
+    .login-left::before {
+      content:'';
+      position:absolute; top:-100px; right:-100px;
+      width:400px; height:400px; border-radius:50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .login-left::after {
+      content:'';
+      position:absolute; bottom:-80px; left:-80px;
+      width:300px; height:300px; border-radius:50%;
+      background: rgba(255,255,255,0.03);
+    }
+    .univ-logo {
+      width: 90px; height: 90px; border-radius:50%;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.3);
+      display:flex; align-items:center; justify-content:center;
+      font-size: 2.4rem; margin-bottom:28px;
+      backdrop-filter: blur(10px);
+    }
+    .univ-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight:700;
+      color: var(--white); text-align:center;
+      line-height:1.2; margin-bottom:12px;
+    }
+    .univ-tagline {
+      font-size:0.85rem; color:rgba(255,255,255,0.65);
+      text-align:center; letter-spacing:1.5px; text-transform:uppercase;
+      margin-bottom:50px;
+    }
+    .login-features { display:flex; flex-direction:column; gap:16px; width:100%; max-width:300px; }
+    .login-feature {
+      display:flex; align-items:center; gap:14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius:10px; padding:14px 18px;
+      backdrop-filter:blur(6px);
+    }
+    .login-feature-icon { font-size:1.3rem; }
+    .login-feature-text { font-size:0.85rem; color:rgba(255,255,255,0.85); font-weight:500; }
+
+    .login-right {
+      display:flex; align-items:center; justify-content:center;
+      padding:60px 50px;
+      background: var(--white);
+    }
+    .login-box { width:100%; max-width:400px; }
+    .login-title {
+      font-family:'Playfair Display',serif;
+      font-size:1.9rem; font-weight:700;
+      color:var(--blue); margin-bottom:6px;
+    }
+    .login-sub { font-size:0.9rem; color:var(--gray); margin-bottom:36px; }
+
+    /* ROLE TABS */
+    .role-tabs {
+      display:grid; grid-template-columns:1fr 1fr 1fr;
+      gap:6px; margin-bottom:28px;
+      background:var(--blue-xpale); border-radius:10px; padding:5px;
+    }
+    .role-tab {
+      padding:9px 6px; border:none; background:transparent;
+      border-radius:7px; font-family:'Plus Jakarta Sans',sans-serif;
+      font-size:0.78rem; font-weight:600; color:var(--gray);
+      cursor:pointer; transition:all .25s;
+      display:flex; flex-direction:column; align-items:center; gap:3px;
+    }
+    .role-tab .tab-icon { font-size:1rem; }
+    .role-tab.active {
+      background:var(--blue); color:var(--white);
+      box-shadow: 0 2px 8px rgba(26,58,107,0.25);
+    }
+
+    /* FORM */
+    .form-group { margin-bottom:18px; }
+    .form-group label {
+      display:block; font-size:0.78rem; font-weight:600;
+      color:var(--blue); letter-spacing:.5px; margin-bottom:7px;
+      text-transform:uppercase;
+    }
+    .form-group input, .form-group select {
+      width:100%; padding:12px 16px;
+      border:1.5px solid var(--gray-light);
+      border-radius:8px; font-family:'Plus Jakarta Sans',sans-serif;
+      font-size:0.95rem; color:var(--blue);
+      background:var(--white); outline:none;
+      transition:border-color .25s, box-shadow .25s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color:var(--blue-light);
+      box-shadow:0 0 0 3px rgba(59,114,217,0.12);
+    }
+    .form-group input.error { border-color:var(--red); }
+    .error-msg { font-size:0.75rem; color:var(--red); margin-top:5px; display:none; }
+    .error-msg.show { display:block; }
+    .btn-login {
+      width:100%; padding:13px;
+      background:linear-gradient(135deg,var(--blue),var(--blue-light));
+      color:var(--white); border:none; border-radius:8px;
+      font-family:'Plus Jakarta Sans',sans-serif;
+      font-size:0.95rem; font-weight:700;
+      cursor:pointer; margin-top:8px;
+      transition:transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 14px rgba(26,58,107,0.3);
+    }
+    .btn-login:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(26,58,107,0.4); }
+    .btn-login:active { transform:translateY(0); }
+    .demo-hint {
+      margin-top:22px; padding:14px;
+      background:var(--blue-xpale); border-radius:8px;
+      border-left:3px solid var(--blue-light);
+    }
+    .demo-hint p { font-size:0.78rem; color:var(--gray); line-height:1.6; }
+    .demo-hint strong { color:var(--blue); }
+
+    /* ===== MAIN APP ===== */
+    #appPage { display:none; min-height:100vh; }
+
+    /* SIDEBAR */
+    .app-layout { display:grid; grid-template-columns:260px 1fr; min-height:100vh; }
+    .sidebar {
+      background:linear-gradient(180deg, var(--blue) 0%, #0f2548 100%);
+      display:flex; flex-direction:column;
+      padding:0 0 24px; position:fixed;
+      width:260px; height:100vh; overflow-y:auto;
+      z-index:50;
+    }
+    .sidebar-header {
+      padding:28px 24px 20px;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+    .sidebar-logo {
+      display:flex; align-items:center; gap:12px;
+    }
+    .sidebar-logo-icon {
+      width:40px; height:40px; border-radius:10px;
+      background:rgba(255,255,255,0.12);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.2rem;
+    }
+    .sidebar-logo-text { font-family:'Playfair Display',serif; font-size:1rem; color:var(--white); }
+    .sidebar-logo-sub { font-size:0.68rem; color:rgba(255,255,255,0.5); letter-spacing:1px; }
+
+    .sidebar-user {
+      padding:16px 24px; margin:12px 16px;
+      background:rgba(255,255,255,0.06);
+      border-radius:10px; border:1px solid rgba(255,255,255,0.08);
+    }
+    .sidebar-user-role {
+      font-size:0.65rem; color:var(--gold-light);
+      letter-spacing:2px; text-transform:uppercase; margin-bottom:4px;
+    }
+    .sidebar-user-name { font-size:0.95rem; color:var(--white); font-weight:600; }
+
+    .sidebar-nav { flex:1; padding:8px 16px; }
+    .nav-section-title {
+      font-size:0.62rem; color:rgba(255,255,255,0.35);
+      letter-spacing:2px; text-transform:uppercase;
+      padding:14px 8px 8px;
+    }
+    .nav-item {
+      display:flex; align-items:center; gap:12px;
+      padding:11px 12px; border-radius:8px;
+      color:rgba(255,255,255,0.65); font-size:0.88rem;
+      font-weight:500; cursor:pointer;
+      transition:all .2s; margin-bottom:2px;
+      border:none; background:transparent;
+      width:100%; text-align:left;
+    }
+    .nav-item .nav-icon { font-size:1rem; min-width:20px; }
+    .nav-item:hover { background:rgba(255,255,255,0.08); color:var(--white); }
+    .nav-item.active { background:rgba(255,255,255,0.14); color:var(--white); font-weight:600; }
+    .nav-item.active::before {
+      content:''; position:absolute; left:0;
+      width:3px; height:36px; background:var(--gold-light);
+      border-radius:0 3px 3px 0;
+    }
+    .nav-item { position:relative; }
+
+    .sidebar-logout {
+      margin:0 16px; padding:11px 12px;
+      border-radius:8px; display:flex; align-items:center; gap:12px;
+      color:rgba(255,0,0,0.7); font-size:0.88rem; font-weight:500;
+      cursor:pointer; transition:all .2s; border:none;
+      background:transparent; width:calc(100% - 32px);
+    }
+    .sidebar-logout:hover { background:rgba(220,38,38,0.1); color:#ff6b6b; }
+
+    /* MAIN CONTENT */
+    .main-content { margin-left:260px; padding:32px; }
+    .page-header {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:28px;
+    }
+    .page-title {
+      font-family:'Playfair Display',serif;
+      font-size:1.8rem; color:var(--blue);
+    }
+    .page-subtitle { font-size:0.85rem; color:var(--gray); margin-top:2px; }
+    .header-badge {
+      padding:6px 16px; border-radius:20px;
+      background:var(--blue-pale); color:var(--blue-mid);
+      font-size:0.75rem; font-weight:600; letter-spacing:.5px;
+    }
+
+    /* STAT CARDS */
+    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px; }
+    .stat-card {
+      background:var(--white); border-radius:12px;
+      padding:22px 20px; box-shadow:var(--shadow);
+      border:1px solid rgba(26,58,107,0.07);
+      transition:transform .2s, box-shadow .2s;
+    }
+    .stat-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+    .stat-card-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
+    .stat-icon {
+      width:44px; height:44px; border-radius:10px;
+      display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+    }
+    .stat-icon.blue { background:var(--blue-pale); }
+    .stat-icon.green { background:var(--green-light); }
+    .stat-icon.gold { background:#fef3c7; }
+    .stat-icon.red { background:var(--red-light); }
+    .stat-change { font-size:0.72rem; font-weight:600; padding:3px 8px; border-radius:12px; }
+    .stat-change.up { background:var(--green-light); color:var(--green); }
+    .stat-change.down { background:var(--red-light); color:var(--red); }
+    .stat-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--blue); }
+    .stat-label { font-size:0.8rem; color:var(--gray); margin-top:2px; }
+
+    /* CARDS */
+    .card {
+      background:var(--white); border-radius:14px;
+      padding:24px; box-shadow:var(--shadow);
+      border:1px solid rgba(26,58,107,0.07);
+    }
+    .card-header {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:20px; padding-bottom:16px;
+      border-bottom:1px solid var(--gray-light);
+    }
+    .card-title { font-size:1rem; font-weight:700; color:var(--blue); }
+    .card-sub { font-size:0.78rem; color:var(--gray); margin-top:2px; }
+
+    /* TABLES */
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; }
+    thead th {
+      background:var(--blue-xpale); color:var(--blue);
+      font-size:0.72rem; font-weight:700; letter-spacing:.5px;
+      text-transform:uppercase; padding:12px 14px; text-align:left;
+    }
+    thead th:first-child { border-radius:8px 0 0 8px; }
+    thead th:last-child { border-radius:0 8px 8px 0; }
+    tbody tr { border-bottom:1px solid var(--gray-light); transition:background .15s; }
+    tbody tr:hover { background:var(--blue-xpale); }
+    tbody tr:last-child { border-bottom:none; }
+    tbody td { padding:13px 14px; font-size:0.88rem; color:var(--blue); }
+
+    /* BADGES */
+    .badge {
+      display:inline-block; padding:3px 10px;
+      border-radius:12px; font-size:0.72rem; font-weight:600;
+    }
+    .badge-pass { background:var(--green-light); color:var(--green); }
+    .badge-fail { background:var(--red-light); color:var(--red); }
+    .badge-pending { background:var(--yellow-light); color:#92400e; }
+    .badge-distinction { background:#ede9fe; color:#5b21b6; }
+
+    /* BUTTONS */
+    .btn { padding:9px 18px; border-radius:7px; border:none; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-size:0.82rem; font-weight:600; transition:all .2s; }
+    .btn-primary { background:var(--blue); color:var(--white); }
+    .btn-primary:hover { background:var(--blue-mid); box-shadow:0 4px 12px rgba(26,58,107,0.3); }
+    .btn-outline { background:transparent; border:1.5px solid var(--blue); color:var(--blue); }
+    .btn-outline:hover { background:var(--blue-pale); }
+    .btn-sm { padding:6px 14px; font-size:0.75rem; }
+    .btn-gold { background:var(--gold); color:var(--white); }
+    .btn-gold:hover { background:#a37208; }
+    .btn-red { background:var(--red); color:var(--white); }
+    .btn-red:hover { background:#b91c1c; }
+    .btn-green { background:var(--green); color:var(--white); }
+    .btn-green:hover { background:#15803d; }
+
+    /* GRID LAYOUTS */
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; }
+
+    /* RESULT CARD */
+    .result-header-card {
+      background:linear-gradient(135deg,var(--blue),var(--blue-light));
+      border-radius:14px; padding:28px;
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:20px; color:var(--white);
+    }
+    .result-student-name { font-family:'Playfair Display',serif; font-size:1.6rem; }
+    .result-meta { font-size:0.82rem; opacity:.75; margin-top:4px; }
+    .result-cgpa {
+      text-align:right;
+    }
+    .cgpa-num { font-family:'Playfair Display',serif; font-size:3rem; font-weight:700; color:var(--gold-light); }
+    .cgpa-label { font-size:0.75rem; opacity:.7; }
+    .result-grade-badge {
+      display:inline-block; margin-top:8px;
+      padding:4px 16px; border-radius:20px;
+      background:rgba(255,255,255,0.15);
+      font-size:0.8rem; font-weight:700; letter-spacing:1px;
+    }
+
+    /* SUBJECT ROWS */
+    .subject-row {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr 100px;
+      align-items:center; padding:14px 16px;
+      border-radius:8px; margin-bottom:6px;
+      background:var(--blue-xpale); transition:background .2s;
+    }
+    .subject-row:hover { background:var(--blue-pale); }
+    .subject-name { font-weight:600; font-size:0.9rem; }
+    .subject-col { font-size:0.85rem; color:var(--gray); text-align:center; }
+    .subject-col-head {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr 100px;
+      padding:8px 16px; margin-bottom:4px;
+    }
+    .subject-col-head span { font-size:0.7rem; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:.5px; text-align:center; }
+    .subject-col-head span:first-child { text-align:left; }
+    .marks-bar-bg { height:5px; background:var(--gray-light); border-radius:3px; margin-top:4px; }
+    .marks-bar-fill { height:100%; border-radius:3px; }
+
+    /* SEARCH BOX */
+    .search-box {
+      display:flex; align-items:center; gap:10px;
+      background:var(--white); border:1.5px solid var(--gray-light);
+      border-radius:9px; padding:10px 14px;
+      transition:border-color .2s;
+    }
+    .search-box:focus-within { border-color:var(--blue-light); }
+    .search-box input {
+      border:none; outline:none; flex:1;
+      font-family:'Plus Jakarta Sans',sans-serif;
+      font-size:0.9rem; color:var(--blue); background:transparent;
+    }
+    .search-icon { font-size:1rem; color:var(--gray); }
+
+    /* CHART BAR */
+    .chart-bars { display:flex; align-items:flex-end; gap:12px; height:160px; padding:10px 0; }
+    .chart-bar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; }
+    .chart-bar {
+      width:100%; border-radius:6px 6px 0 0;
+      background:linear-gradient(to top,var(--blue),var(--blue-light));
+      min-height:4px; transition:height 1s cubic-bezier(.25,1,.5,1);
+    }
+    .chart-bar.gold { background:linear-gradient(to top,var(--gold),var(--gold-light)); }
+    .chart-bar.green { background:linear-gradient(to top,var(--green),#4ade80); }
+    .chart-label { font-size:0.68rem; color:var(--gray); text-align:center; }
+    .chart-val { font-size:0.72rem; font-weight:700; color:var(--blue); }
+
+    /* DONUT */
+    .donut-wrap { display:flex; align-items:center; gap:28px; }
+    .donut-svg { width:130px; height:130px; }
+    .donut-legend { display:flex; flex-direction:column; gap:10px; }
+    .donut-item { display:flex; align-items:center; gap:8px; font-size:0.82rem; }
+    .donut-dot { width:10px; height:10px; border-radius:50%; }
+
+    /* UPLOAD AREA */
+    .upload-area {
+      border:2px dashed var(--blue-light); border-radius:12px;
+      padding:36px; text-align:center; cursor:pointer;
+      transition:all .2s; background:var(--blue-xpale);
+    }
+    .upload-area:hover { background:var(--blue-pale); border-color:var(--blue); }
+    .upload-icon { font-size:2.5rem; margin-bottom:12px; }
+    .upload-text { font-weight:600; color:var(--blue); margin-bottom:4px; }
+    .upload-sub { font-size:0.82rem; color:var(--gray); }
+
+    /* MARKS FORM */
+    .marks-form-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:10px; align-items:end; margin-bottom:10px; }
+    .mini-input {
+      padding:9px 12px; border:1.5px solid var(--gray-light);
+      border-radius:7px; font-family:'Plus Jakarta Sans',sans-serif;
+      font-size:0.85rem; color:var(--blue); outline:none; width:100%;
+      transition:border-color .2s;
+    }
+    .mini-input:focus { border-color:var(--blue-light); }
+    .mini-label { font-size:0.7rem; font-weight:600; color:var(--gray); text-transform:uppercase; letter-spacing:.5px; margin-bottom:5px; }
+
+    /* NOTIFICATION */
+    .notif {
+      position:fixed; top:20px; right:20px; z-index:1000;
+      padding:14px 20px; border-radius:10px;
+      display:flex; align-items:center; gap:10px;
+      font-size:0.88rem; font-weight:600;
+      box-shadow:var(--shadow-lg);
+      animation:slideIn .3s ease;
+      max-width:320px;
+    }
+    .notif-success { background:var(--green); color:var(--white); }
+    .notif-error { background:var(--red); color:var(--white); }
+    .notif-info { background:var(--blue); color:var(--white); }
+
+    /* PRINT BUTTON */
+    .print-area { background:var(--blue-xpale); border-radius:10px; padding:16px; margin-top:16px; display:flex; justify-content:flex-end; gap:10px; }
+
+    /* TABS */
+    .tabs { display:flex; gap:0; border-bottom:2px solid var(--gray-light); margin-bottom:22px; }
+    .tab-btn {
+      padding:11px 20px; border:none; background:transparent;
+      font-family:'Plus Jakarta Sans',sans-serif; font-size:0.88rem; font-weight:600;
+      color:var(--gray); cursor:pointer; border-bottom:2px solid transparent;
+      margin-bottom:-2px; transition:all .2s;
+    }
+    .tab-btn.active { color:var(--blue); border-bottom-color:var(--blue); }
+    .tab-btn:hover { color:var(--blue); }
+
+    /* RESPONSIVE */
+    @media(max-width:1100px) { .stats-row { grid-template-columns:1fr 1fr; } }
+    @media(max-width:900px) {
+      #loginPage { grid-template-columns:1fr; }
+      .login-left { display:none; }
+      .app-layout { grid-template-columns:1fr; }
+      .sidebar { width:100%; height:auto; position:relative; }
+      .main-content { margin-left:0; padding:20px; }
+      .stats-row { grid-template-columns:1fr 1fr; }
+      .grid-2,.grid-3 { grid-template-columns:1fr; }
+    }
+    @media(max-width:600px) {
+      .stats-row { grid-template-columns:1fr; }
+      .marks-form-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media print {
+      .sidebar,.page-header,.print-area,.no-print { display:none !important; }
+      .main-content { margin-left:0; padding:0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== LOGIN PAGE ===== -->
+  <div id="loginPage">
+    <div class="login-left">
+      <div class="univ-logo">🎓</div>
+      <div class="univ-name">Chandigarh University</div>
+      <div class="univ-tagline">Student Result Management Portal</div>
+      <div class="login-features">
+        <div class="login-feature">
+          <div class="login-feature-icon">🔐</div>
+          <div class="login-feature-text">Role-Based Secure Access</div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feature-icon">📊</div>
+          <div class="login-feature-text">Real-Time Analytics Dashboard</div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feature-icon">📋</div>
+          <div class="login-feature-text">Detailed Result Sheets</div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feature-icon">🖨️</div>
+          <div class="login-feature-text">Print & Download Results</div>
+        </div>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="login-box fade-in">
+        <div class="login-title">Welcome Back 👋</div>
+        <div class="login-sub">Sign in to access your portal</div>
+
+        <div class="role-tabs">
+          <button class="role-tab active" data-role="student" onclick="setRole('student',this)">
+            <span class="tab-icon">🎓</span> Student
+          </button>
+          <button class="role-tab" data-role="admin" onclick="setRole('admin',this)">
+            <span class="tab-icon">⚙️</span> Admin
+          </button>
+          <button class="role-tab" data-role="principal" onclick="setRole('principal',this)">
+            <span class="tab-icon">🏛️</span> Principal
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label id="idLabel">Roll Number</label>
+          <input type="text" id="loginId" placeholder="e.g. 21CSE1234" oninput="clearErr('idErr')"/>
+          <div class="error-msg" id="idErr">Please enter a valid ID</div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPwd" placeholder="Enter your password" oninput="clearErr('pwdErr')"/>
+          <div class="error-msg" id="pwdErr">Incorrect password</div>
+        </div>
+        <button class="btn-login" onclick="handleLogin()">Sign In →</button>
+
+        <div class="demo-hint">
+          <p>
+            <strong>Demo Credentials:</strong><br>
+            Student: <strong>STU001</strong> / pass: <strong>student123</strong><br>
+            Admin: <strong>ADM001</strong> / pass: <strong>admin123</strong><br>
+            Principal: <strong>PRI001</strong> / pass: <strong>principal123</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== APP PAGE ===== -->
+  <div id="appPage">
+    <div class="app-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">🎓</div>
+            <div>
+              <div class="sidebar-logo-text">CU Portal</div>
+              <div class="sidebar-logo-sub">Result Management</div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-user">
+          <div class="sidebar-user-role" id="sidebarRole">Student</div>
+          <div class="sidebar-user-name" id="sidebarName">Loading...</div>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav"></nav>
+        <button class="sidebar-logout" onclick="logout()">
+          <span>🚪</span> Sign Out
+        </button>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main-content" id="mainContent"></main>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION -->
+  <div id="notif" class="notif hidden"></div>
+
+  <script>
+    // ===== DATA =====
+    const users = {
+      STU001: { pwd:'student123', role:'student', name:'Shubham Joshi', roll:'21CSE1234', branch:'CSE', sem:6, batch:'2021-25' },
+      STU002: { pwd:'student123', role:'student', name:'Priya Sharma', roll:'21CSE1235', branch:'CSE', sem:6, batch:'2021-25' },
+      ADM001: { pwd:'admin123', role:'admin', name:'Dr. Rajesh Kumar', dept:'Examination Cell' },
+      PRI001: { pwd:'principal123', role:'principal', name:'Prof. Anil Mehta', title:'Principal' }
+    };
+
+    const studentsData = [
+      { roll:'21CSE1234', name:'Shubham Joshi', sem:6, branch:'CSE', cgpa:8.42, status:'Pass', subjects:[
+        { name:'Web Technologies', code:'CS601', internal:28, external:68, total:96, max:100, grade:'A+' },
+        { name:'Operating Systems', code:'CS602', internal:24, external:58, total:82, max:100, grade:'A' },
+        { name:'Database Management', code:'CS603', internal:26, external:62, total:88, max:100, grade:'A+' },
+        { name:'Computer Networks', code:'CS604', internal:22, external:54, total:76, max:100, grade:'B+' },
+        { name:'Software Engineering', code:'CS605', internal:25, external:60, total:85, max:100, grade:'A' },
+        { name:'Machine Learning', code:'CS606', internal:27, external:65, total:92, max:100, grade:'A+' },
+      ]},
+      { roll:'21CSE1235', name:'Priya Sharma', sem:6, branch:'CSE', cgpa:9.01, status:'Distinction', subjects:[
+        { name:'Web Technologies', code:'CS601', internal:30, external:70, total:100, max:100, grade:'O' },
+        { name:'Operating Systems', code:'CS602', internal:28, external:66, total:94, max:100, grade:'A+' },
+        { name:'Database Management', code:'CS603', internal:29, external:68, total:97, max:100, grade:'O' },
+        { name:'Computer Networks', code:'CS604', internal:27, external:63, total:90, max:100, grade:'A+' },
+        { name:'Software Engineering', code:'CS605', internal:28, external:65, total:93, max:100, grade:'A+' },
+        { name:'Machine Learning', code:'CS606', internal:30, external:69, total:99, max:100, grade:'O' },
+      ]},
+      { roll:'21CSE1236', name:'Arjun Singh', sem:6, branch:'CSE', cgpa:6.87, status:'Pass', subjects:[
+        { name:'Web Technologies', code:'CS601', internal:20, external:46, total:66, max:100, grade:'B' },
+        { name:'Operating Systems', code:'CS602', internal:18, external:42, total:60, max:100, grade:'C+' },
+        { name:'Database Management', code:'CS603', internal:19, external:44, total:63, max:100, grade:'B' },
+        { name:'Computer Networks', code:'CS604', internal:17, external:40, total:57, max:100, grade:'C+' },
+        { name:'Software Engineering', code:'CS605', internal:20, external:48, total:68, max:100, grade:'B' },
+        { name:'Machine Learning', code:'CS606', internal:18, external:43, total:61, max:100, grade:'C+' },
+      ]},
+      { roll:'21CSE1237', name:'Neha Gupta', sem:5, branch:'CSE', cgpa:5.2, status:'Fail', subjects:[
+        { name:'Algorithms', code:'CS501', internal:14, external:28, total:42, max:100, grade:'F' },
+        { name:'Theory of Computation', code:'CS502', internal:16, external:34, total:50, max:100, grade:'D' },
+        { name:'Compiler Design', code:'CS503', internal:15, external:30, total:45, max:100, grade:'F' },
+        { name:'Microprocessors', code:'CS504', internal:17, external:36, total:53, max:100, grade:'D' },
+      ]},
+    ];
+
+    const analyticsData = {
+      passRate: 78, failRate: 12, distinctionRate: 10,
+      semWise: [72,75,80,76,82,79],
+      branchPass: { CSE:82, ECE:75, ME:70, CE:68 },
+      totalStudents:1248, appeared:1180, passed:920, failed:142, distinction:118
+    };
+
+    let currentUser = null;
+    let currentRole = 'student';
+    let marksRows = [];
+
+    // ===== LOGIN =====
+    function setRole(role, el) {
+      currentRole = role;
+      document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      const labels = { student:'Roll Number', admin:'Admin ID', principal:'Principal ID' };
+      document.getElementById('idLabel').textContent = labels[role];
+      document.getElementById('loginId').placeholder = role === 'student' ? 'e.g. STU001' : role === 'admin' ? 'ADM001' : 'PRI001';
+    }
+
+    function clearErr(id) { document.getElementById(id).classList.remove('show'); }
+
+    function handleLogin() {
+      const id = document.getElementById('loginId').value.trim().toUpperCase();
+      const pwd = document.getElementById('loginPwd').value.trim();
+      let valid = true;
+      if(!id) { document.getElementById('idErr').classList.add('show'); valid=false; }
+      if(!pwd) { document.getElementById('pwdErr').classList.add('show'); valid=false; }
+      if(!valid) return;
+      const user = users[id];
+      if(!user || user.role !== currentRole) { document.getElementById('idErr').textContent='User not found for this role'; document.getElementById('idErr').classList.add('show'); return; }
+      if(user.pwd !== pwd) { document.getElementById('pwdErr').textContent='Incorrect password'; document.getElementById('pwdErr').classList.add('show'); return; }
+      currentUser = { ...user, id };
+      startApp();
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('appPage').style.display='none';
+      document.getElementById('loginPage').style.display='grid';
+      document.getElementById('loginId').value='';
+      document.getElementById('loginPwd').value='';
+    }
+
+    // ===== APP =====
+    const navItems = {
+      student: [
+        { icon:'📊', label:'My Dashboard', view:'studentDashboard' },
+        { icon:'📋', label:'My Results', view:'myResults' },
+        { icon:'📅', label:'Semester History', view:'semHistory' },
+      ],
+      admin: [
+        { icon:'📊', label:'Dashboard', view:'adminDashboard' },
+        { icon:'📋', label:'All Students', view:'allStudents' },
+        { icon:'✏️', label:'Upload Marks', view:'uploadMarks' },
+        { icon:'🔍', label:'Search Result', view:'searchResult' },
+      ],
+      principal: [
+        { icon:'📊', label:'Analytics', view:'principalAnalytics' },
+        { icon:'👥', label:'All Students', view:'allStudents' },
+        { icon:'📋', label:'Department View', view:'deptView' },
+        { icon:'🔍', label:'Search Result', view:'searchResult' },
+      ]
+    };
+
+    function startApp() {
+      document.getElementById('loginPage').style.display='none';
+      document.getElementById('appPage').style.display='block';
+      document.getElementById('sidebarRole').textContent = currentUser.role.charAt(0).toUpperCase()+currentUser.role.slice(1);
+      document.getElementById('sidebarName').textContent = currentUser.name;
+      buildNav();
+      const defaultView = navItems[currentUser.role][0].view;
+      loadView(defaultView);
+    }
+
+    function buildNav() {
+      const nav = document.getElementById('sidebarNav');
+      const items = navItems[currentUser.role];
+      nav.innerHTML = '<div class="nav-section-title">Menu</div>' + items.map(i =>
+        `<button class="nav-item" data-view="${i.view}" onclick="loadView('${i.view}')">
+          <span class="nav-icon">${i.icon}</span> ${i.label}
+        </button>`
+      ).join('');
+    }
+
+    function setActiveNav(view) {
+      document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.toggle('active', n.dataset.view === view);
+      });
+    }
+
+    function loadView(view) {
+      setActiveNav(view);
+      const mc = document.getElementById('mainContent');
+      mc.innerHTML = '';
+      const views = {
+        studentDashboard, myResults, semHistory,
+        adminDashboard, allStudents, uploadMarks, searchResult,
+        principalAnalytics, deptView
+      };
+      if(views[view]) mc.innerHTML = views[view]();
+      mc.classList.remove('fade-in');
+      void mc.offsetWidth;
+      mc.classList.add('fade-in');
+      initCharts();
+    }
+
+    function notify(msg, type='success') {
+      const n = document.getElementById('notif');
+      n.textContent = (type==='success'?'✅ ':type==='error'?'❌ ':'ℹ️ ') + msg;
+      n.className = `notif notif-${type}`;
+      n.classList.remove('hidden');
+      setTimeout(() => n.classList.add('hidden'), 3000);
+    }
+
+    // ===== VIEWS =====
+
+    function studentDashboard() {
+      const s = studentsData.find(s => s.roll === currentUser.roll) || studentsData[0];
+      const avg = s.subjects.reduce((a,b)=>a+b.total,0)/s.subjects.length;
+      return `
+      <div class="page-header">
+        <div><div class="page-title">My Dashboard</div><div class="page-subtitle">Semester ${s.sem} — ${s.branch}</div></div>
+        <div class="header-badge">📅 Session 2024-25</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon blue">📊</div><span class="stat-change up">▲ Active</span></div><div class="stat-num">${s.cgpa}</div><div class="stat-label">CGPA</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon green">✅</div><span class="stat-change up">▲ Good</span></div><div class="stat-num">${avg.toFixed(1)}%</div><div class="stat-label">Avg Marks</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon gold">📚</div></div><div class="stat-num">${s.subjects.length}</div><div class="stat-label">Subjects</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon ${s.status==='Pass'||s.status==='Distinction'?'green':'red'}">🎯</div></div><div class="stat-num"><span class="badge badge-${s.status==='Pass'?'pass':s.status==='Distinction'?'distinction':'fail'}">${s.status}</span></div><div class="stat-label">Status</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Subject Performance</div><div class="card-sub">Sem ${s.sem} marks overview</div></div></div>
+          <div class="chart-bars" id="chartBars">
+            ${s.subjects.map(sub=>`
+              <div class="chart-bar-wrap">
+                <div class="chart-val">${sub.total}</div>
+                <div class="chart-bar" data-h="${(sub.total/sub.max)*100}" style="height:0%"></div>
+                <div class="chart-label">${sub.code.replace('CS','')}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Grade Distribution</div></div></div>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 42 42">
+              <circle cx="21" cy="21" r="15.91" fill="transparent" stroke="#e5e7eb" stroke-width="3"/>
+              <circle cx="21" cy="21" r="15.91" fill="transparent" stroke="#1a3a6b" stroke-width="3" stroke-dasharray="45 55" stroke-dashoffset="25"/>
+              <circle cx="21" cy="21" r="15.91" fill="transparent" stroke="#3b72d9" stroke-width="3" stroke-dasharray="30 70" stroke-dashoffset="-20"/>
+              <circle cx="21" cy="21" r="15.91" fill="transparent" stroke="#c8920a" stroke-width="3" stroke-dasharray="15 85" stroke-dashoffset="-50"/>
+              <text x="21" y="21" text-anchor="middle" dy=".3em" font-size="6" font-family="Playfair Display" fill="#1a3a6b" font-weight="bold">${s.cgpa}</text>
+            </svg>
+            <div class="donut-legend">
+              ${['A+ / O — Excellence','A — Very Good','B+ / B — Good','C / D — Average'].map((l,i)=>`
+                <div class="donut-item"><div class="donut-dot" style="background:${['#1a3a6b','#3b72d9','#c8920a','#6b7280'][i]}"></div><span style="font-size:.8rem;color:var(--gray)">${l}</span></div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function myResults() {
+      const s = studentsData.find(s => s.roll === currentUser.roll) || studentsData[0];
+      const total = s.subjects.reduce((a,b)=>a+b.total,0);
+      const max = s.subjects.reduce((a,b)=>a+b.max,0);
+      return `
+      <div class="page-header">
+        <div><div class="page-title">My Result</div><div class="page-subtitle">Official Semester Marksheet</div></div>
+        <div style="display:flex;gap:10px" class="no-print">
+          <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print</button>
+        </div>
+      </div>
+      <div class="result-header-card">
+        <div>
+          <div class="result-student-name">${s.name}</div>
+          <div class="result-meta">Roll No: ${s.roll} &nbsp;|&nbsp; Branch: ${s.branch} &nbsp;|&nbsp; Semester: ${s.sem}</div>
+          <div class="result-meta">Chandigarh University — Session 2024-25</div>
+        </div>
+        <div class="result-cgpa">
+          <div class="cgpa-num">${s.cgpa}</div>
+          <div class="cgpa-label">CGPA</div>
+          <div class="result-grade-badge">${s.status.toUpperCase()}</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Subject-wise Marks</div><div class="card-sub">Semester ${s.sem} Result</div></div>
+          <div style="font-size:.82rem;color:var(--gray)">Total: <strong style="color:var(--blue)">${total}/${max}</strong> (${((total/max)*100).toFixed(1)}%)</div>
+        </div>
+        <div class="subject-col-head">
+          <span>Subject</span><span>Internal</span><span>External</span><span>Total</span><span>Max</span><span>Grade</span>
+        </div>
+        ${s.subjects.map(sub=>{
+          const pct = (sub.total/sub.max)*100;
+          const color = pct>=80?'#1a3a6b':pct>=60?'#c8920a':'#dc2626';
+          return `
+          <div class="subject-row">
+            <div><div class="subject-name">${sub.name}</div><div style="font-size:.72rem;color:var(--gray);font-family:'JetBrains Mono',monospace">${sub.code}</div><div class="marks-bar-bg"><div class="marks-bar-fill" style="width:${pct}%;background:${color};height:5px;border-radius:3px"></div></div></div>
+            <div class="subject-col">${sub.internal}/30</div>
+            <div class="subject-col">${sub.external}/70</div>
+            <div class="subject-col"><strong>${sub.total}</strong></div>
+            <div class="subject-col">${sub.max}</div>
+            <div class="subject-col"><span class="badge badge-${pct>=75?'pass':pct>=50?'pending':'fail'}">${sub.grade}</span></div>
+          </div>`;
+        }).join('')}
+        <div class="print-area">
+          <button class="btn btn-primary btn-sm no-print" onclick="notify('Result downloaded as PDF!','success')">📥 Download PDF</button>
+          <button class="btn btn-outline btn-sm no-print" onclick="window.print()">🖨️ Print Result</button>
+        </div>
+      </div>`;
+    }
+
+    function semHistory() {
+      const sems = [
+        {sem:1,cgpa:7.2,total:'342/600',status:'Pass'},
+        {sem:2,cgpa:7.8,total:'368/600',status:'Pass'},
+        {sem:3,cgpa:8.0,total:'480/700',status:'Pass'},
+        {sem:4,cgpa:8.1,total:'490/700',status:'Pass'},
+        {sem:5,cgpa:8.3,total:'502/700',status:'Pass'},
+        {sem:6,cgpa:8.42,total:'519/600',status:'Pass'},
+      ];
+      return `
+      <div class="page-header">
+        <div><div class="page-title">Semester History</div><div class="page-subtitle">Complete academic record</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">CGPA Progression</div></div>
+        <div class="chart-bars" id="chartBars">
+          ${sems.map(s=>`
+            <div class="chart-bar-wrap">
+              <div class="chart-val">${s.cgpa}</div>
+              <div class="chart-bar gold" data-h="${(s.cgpa/10)*100}" style="height:0%"></div>
+              <div class="chart-label">Sem ${s.sem}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <div class="card-header"><div class="card-title">Semester Records</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Semester</th><th>Total Marks</th><th>CGPA</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${sems.map(s=>`<tr>
+                <td><strong>Semester ${s.sem}</strong></td>
+                <td>${s.total}</td>
+                <td><span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--blue)">${s.cgpa}</span></td>
+                <td><span class="badge badge-pass">${s.status}</span></td>
+                <td><button class="btn btn-outline btn-sm" onclick="notify('Downloading Sem ${s.sem} result...','info')">📥 Download</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+
+    function adminDashboard() {
+      return `
+      <div class="page-header">
+        <div><div class="page-title">Admin Dashboard</div><div class="page-subtitle">Examination Cell — Session 2024-25</div></div>
+        <div class="header-badge">⚙️ Admin Access</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon blue">👥</div><span class="stat-change up">▲ 12%</span></div><div class="stat-num">${analyticsData.totalStudents}</div><div class="stat-label">Total Students</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon green">✅</div><span class="stat-change up">▲ 5%</span></div><div class="stat-num">${analyticsData.passed}</div><div class="stat-label">Passed</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon red">❌</div><span class="stat-change down">▼ 3%</span></div><div class="stat-num">${analyticsData.failed}</div><div class="stat-label">Failed</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon gold">🏆</div><span class="stat-change up">▲ 8%</span></div><div class="stat-num">${analyticsData.distinction}</div><div class="stat-label">Distinction</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Semester-wise Pass Rate</div></div></div>
+          <div class="chart-bars" id="chartBars">
+            ${analyticsData.semWise.map((v,i)=>`
+              <div class="chart-bar-wrap">
+                <div class="chart-val">${v}%</div>
+                <div class="chart-bar" data-h="${v}" style="height:0%"></div>
+                <div class="chart-label">Sem ${i+1}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Quick Actions</div></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button class="btn btn-primary" onclick="loadView('uploadMarks')">✏️ Upload Marks</button>
+            <button class="btn btn-outline" onclick="loadView('allStudents')">👥 View All Students</button>
+            <button class="btn btn-gold" onclick="notify('Report generated!','success')">📊 Generate Report</button>
+            <button class="btn btn-outline" onclick="loadView('searchResult')">🔍 Search Student</button>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function allStudents() {
+      return `
+      <div class="page-header">
+        <div><div class="page-title">All Students</div><div class="page-subtitle">Complete student result list</div></div>
+        <button class="btn btn-primary btn-sm" onclick="notify('Exporting list...','info')">📥 Export</button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Student Records</div><div class="card-sub">${studentsData.length} students found</div></div>
+          <div class="search-box" style="width:240px">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Search student..." oninput="filterTable(this.value)"/>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="studTable">
+            <thead><tr><th>Roll No</th><th>Name</th><th>Branch</th><th>Sem</th><th>CGPA</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${studentsData.map(s=>`<tr data-name="${s.name.toLowerCase()}" data-roll="${s.roll.toLowerCase()}">
+                <td><span style="font-family:'JetBrains Mono',monospace;font-size:.82rem">${s.roll}</span></td>
+                <td><strong>${s.name}</strong></td>
+                <td>${s.branch}</td>
+                <td>Sem ${s.sem}</td>
+                <td><span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--blue)">${s.cgpa}</span></td>
+                <td><span class="badge badge-${s.status==='Pass'?'pass':s.status==='Distinction'?'distinction':'fail'}">${s.status}</span></td>
+                <td><button class="btn btn-outline btn-sm" onclick="showStudentResult('${s.roll}')">View</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+
+    function filterTable(val) {
+      const rows = document.querySelectorAll('#studTable tbody tr');
+      rows.forEach(r => {
+        const match = r.dataset.name.includes(val.toLowerCase()) || r.dataset.roll.includes(val.toLowerCase());
+        r.style.display = match ? '' : 'none';
+      });
+    }
+
+    function showStudentResult(roll) {
+      const s = studentsData.find(x => x.roll === roll);
+      if(!s) return;
+      const mc = document.getElementById('mainContent');
+      const total = s.subjects.reduce((a,b)=>a+b.total,0);
+      const max = s.subjects.reduce((a,b)=>a+b.max,0);
+      mc.innerHTML = `
+      <div class="page-header">
+        <div><div class="page-title">${s.name}</div><div class="page-subtitle">${s.roll} — Sem ${s.sem}</div></div>
+        <button class="btn btn-outline btn-sm" onclick="loadView('allStudents')">← Back</button>
+      </div>
+      <div class="result-header-card">
+        <div>
+          <div class="result-student-name">${s.name}</div>
+          <div class="result-meta">Roll: ${s.roll} | Branch: ${s.branch} | Semester: ${s.sem}</div>
+        </div>
+        <div class="result-cgpa">
+          <div class="cgpa-num">${s.cgpa}</div>
+          <div class="cgpa-label">CGPA</div>
+          <div class="result-grade-badge">${s.status}</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Subject Marks</div><div style="font-size:.82rem;color:var(--gray)">Total: <strong>${total}/${max}</strong></div></div>
+        <div class="subject-col-head">
+          <span>Subject</span><span>Internal</span><span>External</span><span>Total</span><span>Max</span><span>Grade</span>
+        </div>
+        ${s.subjects.map(sub=>{
+          const pct=(sub.total/sub.max)*100;
+          const color=pct>=80?'#1a3a6b':pct>=60?'#c8920a':'#dc2626';
+          return `<div class="subject-row">
+            <div><div class="subject-name">${sub.name}</div><div style="font-size:.72rem;color:var(--gray);font-family:'JetBrains Mono',monospace">${sub.code}</div><div class="marks-bar-bg"><div class="marks-bar-fill" style="width:${pct}%;background:${color};height:5px;border-radius:3px"></div></div></div>
+            <div class="subject-col">${sub.internal}/30</div>
+            <div class="subject-col">${sub.external}/70</div>
+            <div class="subject-col"><strong>${sub.total}</strong></div>
+            <div class="subject-col">${sub.max}</div>
+            <div class="subject-col"><span class="badge badge-${pct>=75?'pass':pct>=50?'pending':'fail'}">${sub.grade}</span></div>
+          </div>`;
+        }).join('')}
+      </div>`;
+      mc.classList.remove('fade-in'); void mc.offsetWidth; mc.classList.add('fade-in');
+    }
+
+    function uploadMarks() {
+      if(marksRows.length === 0) marksRows = [{ subject:'', code:'', internal:'', external:'' }];
+      return `
+      <div class="page-header">
+        <div><div class="page-title">Upload Marks</div><div class="page-subtitle">Enter and submit student marks</div></div>
+      </div>
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header"><div class="card-title">Student Details</div></div>
+        <div class="grid-3">
+          <div><div class="mini-label">Roll Number</div><input class="mini-input" id="upRoll" placeholder="e.g. 21CSE1234"/></div>
+          <div><div class="mini-label">Semester</div>
+            <select class="mini-input" id="upSem">
+              ${[1,2,3,4,5,6,7,8].map(s=>`<option value="${s}">Semester ${s}</option>`).join('')}
+            </select>
+          </div>
+          <div><div class="mini-label">Academic Year</div><input class="mini-input" id="upYear" value="2024-25"/></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Subject Marks</div><div class="card-sub">Enter marks for each subject</div></div>
+          <button class="btn btn-outline btn-sm" onclick="addMarkRow()">+ Add Subject</button>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 40px;gap:8px;margin-bottom:8px;padding:0 4px">
+          ${['Subject Name','Code','Internal /30','External /70',''].map(h=>`<div class="mini-label">${h}</div>`).join('')}
+        </div>
+        <div id="marksContainer">
+          ${marksRows.map((r,i) => markRowHTML(i,r)).join('')}
+        </div>
+        <div class="upload-area" style="margin-top:20px" onclick="notify('CSV import ready!','info')">
+          <div class="upload-icon">📁</div>
+          <div class="upload-text">Import from CSV / Excel</div>
+          <div class="upload-sub">Click to browse or drag and drop your file here</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px">
+          <button class="btn btn-outline" onclick="marksRows=[];loadView('uploadMarks')">Reset</button>
+          <button class="btn btn-primary" onclick="submitMarks()">✅ Submit Marks</button>
+        </div>
+      </div>`;
+    }
+
+    function markRowHTML(i, r={}) {
+      return `<div class="marks-form-grid" id="row${i}" style="grid-template-columns:2fr 1fr 1fr 1fr 40px">
+        <input class="mini-input" placeholder="e.g. Web Technologies" value="${r.subject||''}" oninput="marksRows[${i}].subject=this.value"/>
+        <input class="mini-input" placeholder="CS601" value="${r.code||''}" oninput="marksRows[${i}].code=this.value"/>
+        <input class="mini-input" type="number" min="0" max="30" placeholder="0-30" value="${r.internal||''}" oninput="marksRows[${i}].internal=this.value"/>
+        <input class="mini-input" type="number" min="0" max="70" placeholder="0-70" value="${r.external||''}" oninput="marksRows[${i}].external=this.value"/>
+        <button style="background:var(--red-light);border:none;border-radius:6px;cursor:pointer;color:var(--red);font-size:1rem" onclick="removeRow(${i})">×</button>
+      </div>`;
+    }
+
+    function addMarkRow() {
+      marksRows.push({ subject:'',code:'',internal:'',external:'' });
+      document.getElementById('marksContainer').insertAdjacentHTML('beforeend', markRowHTML(marksRows.length-1));
+    }
+    function removeRow(i) {
+      marksRows.splice(i,1);
+      loadView('uploadMarks');
+    }
+    function submitMarks() {
+      const roll = document.getElementById('upRoll')?.value.trim();
+      if(!roll) { notify('Please enter a roll number','error'); return; }
+      if(marksRows.some(r=>!r.subject||!r.internal||!r.external)) { notify('Please fill all fields','error'); return; }
+      notify(`Marks submitted successfully for ${roll}!`,'success');
+      marksRows = [];
+      setTimeout(()=>loadView('uploadMarks'),1500);
+    }
+
+    function searchResult() {
+      return `
+      <div class="page-header">
+        <div><div class="page-title">Search Result</div><div class="page-subtitle">Find any student result by roll number</div></div>
+      </div>
+      <div class="card" style="margin-bottom:24px">
+        <div class="card-header"><div class="card-title">Search Student</div></div>
+        <div style="display:flex;gap:12px;align-items:flex-end">
+          <div style="flex:1"><div class="mini-label">Roll Number / Name</div>
+            <input class="mini-input" id="searchInput" placeholder="e.g. 21CSE1234 or Shubham" onkeydown="if(event.key==='Enter')doSearch()"/>
+          </div>
+          <div><div class="mini-label">Semester</div>
+            <select class="mini-input" id="searchSem" style="width:140px">
+              <option value="">All Semesters</option>
+              ${[1,2,3,4,5,6,7,8].map(s=>`<option>Semester ${s}</option>`).join('')}
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="doSearch()">🔍 Search</button>
+        </div>
+      </div>
+      <div id="searchResults"></div>`;
+    }
+
+    function doSearch() {
+      const q = document.getElementById('searchInput')?.value.toLowerCase().trim();
+      if(!q) { notify('Please enter a search query','error'); return; }
+      const results = studentsData.filter(s => s.name.toLowerCase().includes(q) || s.roll.toLowerCase().includes(q));
+      const el = document.getElementById('searchResults');
+      if(!results.length) { el.innerHTML = `<div class="card" style="text-align:center;padding:40px;color:var(--gray)">😔 No student found for "<strong>${q}</strong>"</div>`; return; }
+      el.innerHTML = results.map(s=>`
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700;font-size:1rem;color:var(--blue)">${s.name}</div>
+              <div style="font-size:.82rem;color:var(--gray);font-family:'JetBrains Mono',monospace">${s.roll} | ${s.branch} | Sem ${s.sem}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--blue)">${s.cgpa}</div><div style="font-size:.7rem;color:var(--gray)">CGPA</div></div>
+              <span class="badge badge-${s.status==='Pass'?'pass':s.status==='Distinction'?'distinction':'fail'}">${s.status}</span>
+              <button class="btn btn-primary btn-sm" onclick="showStudentResult('${s.roll}')">View Result</button>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    function principalAnalytics() {
+      return `
+      <div class="page-header">
+        <div><div class="page-title">Analytics Overview</div><div class="page-subtitle">Institution-wide performance — 2024-25</div></div>
+        <div class="header-badge">🏛️ Principal View</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon blue">👥</div><span class="stat-change up">▲ 12%</span></div><div class="stat-num">${analyticsData.totalStudents}</div><div class="stat-label">Total Enrolled</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon green">📝</div></div><div class="stat-num">${analyticsData.appeared}</div><div class="stat-label">Appeared in Exam</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon gold">✅</div><span class="stat-change up">▲ 5%</span></div><div class="stat-num">${analyticsData.passRate}%</div><div class="stat-label">Overall Pass Rate</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon blue">🏆</div></div><div class="stat-num">${analyticsData.distinction}</div><div class="stat-label">Distinctions</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Branch-wise Pass Rate</div></div>
+          <div class="chart-bars" id="chartBars">
+            ${Object.entries(analyticsData.branchPass).map(([b,v])=>`
+              <div class="chart-bar-wrap">
+                <div class="chart-val">${v}%</div>
+                <div class="chart-bar green" data-h="${v}" style="height:0%"></div>
+                <div class="chart-label">${b}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Result Breakdown</div></div>
+          <div class="donut-wrap" style="flex-direction:column;gap:16px">
+            ${[
+              {label:'Passed',val:analyticsData.passed,color:'var(--green)',bg:'var(--green-light)'},
+              {label:'Failed',val:analyticsData.failed,color:'var(--red)',bg:'var(--red-light)'},
+              {label:'Distinction',val:analyticsData.distinction,color:'#5b21b6',bg:'#ede9fe'},
+            ].map(item=>`
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+                  <span style="font-size:.85rem;font-weight:600;color:${item.color}">${item.label}</span>
+                  <span style="font-size:.85rem;font-weight:700;color:var(--blue)">${item.val}</span>
+                </div>
+                <div class="marks-bar-bg"><div class="marks-bar-fill" style="width:${(item.val/analyticsData.appeared*100).toFixed(0)}%;background:${item.color};height:8px;border-radius:4px"></div></div>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <div class="card-header"><div class="card-title">Semester-wise Pass Rate Trend</div></div>
+        <div class="chart-bars" id="chartBars2">
+          ${analyticsData.semWise.map((v,i)=>`
+            <div class="chart-bar-wrap">
+              <div class="chart-val">${v}%</div>
+              <div class="chart-bar" data-h="${v}" style="height:0%"></div>
+              <div class="chart-label">Sem ${i+1}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+    }
+
+    function deptView() {
+      const depts = [
+        { name:'Computer Science', code:'CSE', students:312, pass:82, fail:8, dist:10 },
+        { name:'Electronics & Comm', code:'ECE', students:280, pass:75, fail:14, dist:11 },
+        { name:'Mechanical Eng', code:'ME', students:245, pass:70, fail:18, dist:12 },
+        { name:'Civil Engineering', code:'CE', students:210, pass:68, fail:20, dist:12 },
+      ];
+      return `
+      <div class="page-header">
+        <div><div class="page-title">Department View</div><div class="page-subtitle">Branch-wise performance breakdown</div></div>
+      </div>
+      <div class="grid-2">
+        ${depts.map(d=>`
+          <div class="card">
+            <div class="card-header">
+              <div><div class="card-title">${d.name}</div><div class="card-sub">${d.code} — ${d.students} Students</div></div>
+              <span class="header-badge">${d.pass}% Pass</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              ${[{l:'Passed',v:d.pass,c:'var(--green)'},{l:'Failed',v:d.fail,c:'var(--red)'},{l:'Distinction',v:d.dist,c:'#5b21b6'}].map(r=>`
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.82rem">
+                    <span style="color:var(--gray)">${r.l}</span>
+                    <span style="font-weight:700;color:${r.c}">${r.v}%</span>
+                  </div>
+                  <div class="marks-bar-bg"><div style="width:${r.v}%;background:${r.c};height:6px;border-radius:3px"></div></div>
+                </div>`).join('')}
+            </div>
+            <button class="btn btn-outline btn-sm" style="margin-top:16px;width:100%" onclick="notify('Generating ${d.code} report...','info')">📊 View Full Report</button>
+          </div>`).join('')}
+      </div>`;
+    }
+
+    // INIT CHARTS
+    function initCharts() {
+      setTimeout(() => {
+        document.querySelectorAll('.chart-bar[data-h]').forEach(bar => {
+          bar.style.height = bar.dataset.h + '%';
+        });
+      }, 100);
+    }
+  </script>
+</body>
+</html>
